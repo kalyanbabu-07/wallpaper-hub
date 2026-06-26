@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Home | Wallpaper Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background: #081320;
+      color: white;
+      min-height: 100vh;
+    }
+    nav {
+      width: 100%;
+      background: #101c2d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+    .hero {
+      height: 90vh;
+      background: url("home-bg.png") center center / cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 50px;
+      border-radius: 15px;
+      text-align: center;
+    }
+    .overlay h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    .overlay p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #ddd;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #38bdf8;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover {
+      background: #0ea5e9;
+    }
+    .section {
+      padding: 60px 8%;
+    }
+    .section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 35px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: #162235;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card h3 {
+      padding: 15px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #101c2d;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem('wallpaper-logged-in')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <nav>
+    <div class="logo">Wallpaper Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#" onclick="logout();return false;">Logout</a></li>
+    </ul>
+  </nav>
+  <div class="hero">
+    <div class="overlay">
+      <h1>Welcome to Wallpaper Hub</h1>
+      <p>Download beautiful HD and 4K wallpapers for Mobile, Desktop and Laptop.</p>
+      <a href="#categories" class="btn">Explore Wallpapers</a>
+    </div>
+  </div>
+  <section class="section" id="categories">
+    <h2>Wallpaper Categories</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="./images/nature.png" alt="Nature">
+        <h3>Nature</h3>
+      </div>
+      <div class="card">
+        <img src="./images/gaming.png" alt="Gaming">
+        <h3>Gaming</h3>
+      </div>
+      <div class="card">
+        <img src="./images/anime.png" alt="Anime">
+        <h3>Anime</h3>
+      </div>
+      <div class="card">
+        <img src="./images/cars.png" alt="Cars">
+        <h3>Cars</h3>
+      </div>
+      <div class="card">
+        <img src="./images/abstract.png" alt="Abstract">
+        <h3>Abstract</h3>
+      </div>
+      <div class="card">
+        <img src="./images/dark.png" alt="Dark">
+        <h3>Dark</h3>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>© 2026 Wallpaper Hub | All Rights Reserved</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
